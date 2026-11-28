@@ -90,7 +90,7 @@
 .gallery-container {
   column-count: 4;          /* 4 columns across your laptop screen */
   column-gap: 20px;         /* Space between columns */
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -341,21 +341,35 @@ window.addEventListener("scroll", () => {
     });
     topBtn.onclick = () => window.scrollTo({top: 0, behavior: 'smooth'});
 
-    /* LIGHTBOX FUNCTIONALITY */
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    
-    gallery.addEventListener("click", (e) => {
-        const card = e.target.closest(".art-card");
-        if (card) {
-            const img = card.querySelector("img");
-            if (img && img.src) {
-                lightboxImg.src = img.src;
-                lightbox.classList.add("active");
-                document.body.style.overflow = "hidden";
-            }
-        }
-    });
+   /* LIGHTBOX FUNCTIONALITY */
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+
+gallery.addEventListener("click", (e) => {
+  const card = e.target.closest(".art-card");
+  if (card) {
+    const img = card.querySelector("img");
+    if (img && img.src) {
+      lightboxImg.src = img.src;
+      lightbox.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+  }
+});
+
+// Also add touch support for mobile devices
+gallery.addEventListener("touchend", (e) => {
+  const card = e.target.closest(".art-card");
+  if (card) {
+    const img = card.querySelector("img");
+    if (img && img.src) {
+      lightboxImg.src = img.src;
+      lightbox.classList.add("active");
+      document.body.style.overflow = "hidden";
+      e.preventDefault(); // Prevents double-firing click/touch
+    }
+  }
+});
 
     function closeLightbox() {
         lightbox.classList.remove("active");
