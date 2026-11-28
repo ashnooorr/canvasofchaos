@@ -90,7 +90,6 @@
             max-width: 1400px; 
             margin: auto; 
         }
-        
         .art-card {
             break-inside: avoid;
             -webkit-column-break-inside: avoid;
@@ -100,11 +99,19 @@
             border-radius: 8px; 
             border: 1px solid rgba(165, 180, 252, 0.15);
             transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; 
-            animation: reveal 0.8s ease forwards;
             opacity: 0;
             transform: translateY(20px);
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: opacity, transform;
         }
-        @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+       
         
         .art-card:hover { 
             transform: translateY(-6px) scale(1.01); 
@@ -252,49 +259,64 @@
     }
     createStars();
 
-    /* CLEAN GALLERY LOADER */
+   /* CLEAN GALLERY LOADER (AUTO-DETECTS NEWEST FIRST) */
 const gallery = document.getElementById("gallery");
-let currentArtIndex = 1;
-const maxArt = 100;
+let artFiles = [];
+let loadedCount = 0;
 let isFetching = false;
 
+async function initGallery() {
+    try {
+        const response = await fetch("https://api.github.com/repos/ashnooorr/canvasofchaos/contents/");
+        const files = await response.json();
+
+        artFiles = files
+            .map(file => file.name)
+            .filter(name => /^art\d+\.jpg$/i.test(name))
+            .sort((a, b) => {
+                const numA = parseInt(a.match(/\d+/)[0], 10);
+                const numB = parseInt(b.match(/\d+/)[0], 10);
+                return numB - numA; // Descending order (newest first)
+            });
+
+        loadArtBatch(15);
+    } catch (error) {
+        console.error("Could not fetch artwork list:", error);
+    }
+}
+
 function loadArtBatch(count) {
-    if (isFetching || currentArtIndex > maxArt) return;
+    if (isFetching || loadedCount >= artFiles.length) return;
     isFetching = true;
 
     const fragment = document.createDocumentFragment();
-    for (let i = 0; i < count; i++) {
-        if (currentArtIndex > maxArt) break;
+    const end = Math.min(loadedCount + count, artFiles.length);
 
+    for (let i = loadedCount; i < end; i++) {
         const card = document.createElement("div");
         card.className = "art-card";
-        card.style.animationDelay = `${(i % count) * 0.05}s`;
+        card.style.animationDelay = `${((i - loadedCount) % count) * 0.05}s`;
 
         const img = document.createElement("img");
-        img.src = `art${currentArtIndex}.jpg`;
-        img.alt = `Artwork ${currentArtIndex}`;
-
-        img.onerror = function() {
-            const parent = this.closest('.art-card');
-            if (parent) parent.remove();
-        };
+        img.src = artFiles[i];
+        img.alt = `Artwork ${artFiles[i].match(/\d+/)[0]}`;
 
         card.appendChild(img);
         fragment.appendChild(card);
-        currentArtIndex++;
     }
 
     gallery.appendChild(fragment);
+    loadedCount = end;
     isFetching = false;
 }
 
-// Initial load
-loadArtBatch(15);
+// Start automatic load
+initGallery();
 
-// Infinite scroll listener
+// Infinite scroll listener (loads earlier so images are ready before you reach them)
 window.addEventListener("scroll", () => {
-    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 1000) {
-        loadArtBatch(9);
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 1500) {
+        loadArtBatch(12);
     }
 });
 
