@@ -83,32 +83,31 @@
         .hero p { max-width: 650px; opacity: 0.85; line-height: 1.7; margin: 0 auto 15px; font-weight: 300; }
 
         /* PINTEREST MASONRY GRID */
+/* ROW-WISE GRID */
 .gallery {
   padding: 40px 20px;
 } 
 .gallery-container {
-  column-count: 4;
-  column-gap: 25px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* Creates 4 even columns per row */
+  gap: 25px;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
 }
-        }
-     
-        .art-card {
-            break-inside: avoid;
-            -webkit-column-break-inside: avoid;
-            margin-bottom: 30px;
-            background: rgba(10, 14, 23, 0.55);
-            padding: 12px; 
-            border-radius: 8px; 
-            border: 1px solid rgba(165, 180, 252, 0.15);
-            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; 
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            will-change: opacity, transform;
-        }
+
+.art-card {
+  /* Remove old column-break properties */
+  background: rgba(10, 14, 23, 0.55);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(165, 180, 252, 0.15);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}
 
         @keyframes fadeInUp {
             to {
