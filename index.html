@@ -253,51 +253,50 @@
     createStars();
 
     /* CLEAN GALLERY LOADER */
-    const gallery = document.getElementById("gallery");
-    let currentArtIndex = 1;
-    const maxArt = 100;
-    let isFetching = false;
+const gallery = document.getElementById("gallery");
+let currentArtIndex = 1;
+const maxArt = 100;
+let isFetching = false;
 
-    function loadArtBatch(count) {
-        if (isFetching || currentArtIndex > maxArt) return;
-        isFetching = true;
+function loadArtBatch(count) {
+    if (isFetching || currentArtIndex > maxArt) return;
+    isFetching = true;
 
-        const fragment = document.createDocumentFragment();
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+        if (currentArtIndex > maxArt) break;
 
-        for (let i = 0; i < count; i++) {
-            if (currentArtIndex > maxArt) break;
-            
-            const card = document.createElement("div");
-            card.className = "art-card";
-            card.style.animationDelay = `${(i % count) * 0.05}s`;
-            
-            const img = document.createElement("img");
-            img.src = `art${currentArtIndex}.jpg`; 
-            img.alt = `Artwork ${currentArtIndex}`;
+        const card = document.createElement("div");
+        card.className = "art-card";
+        card.style.animationDelay = `${(i % count) * 0.05}s`;
 
-            img.onerror = function() { 
-                const parent = this.closest('.art-card');
-                if (parent) parent.remove(); 
-            }; 
-            
-            card.appendChild(img);
-            fragment.appendChild(card);
-            currentArtIndex++;
-        }
+        const img = document.createElement("img");
+        img.src = `art${currentArtIndex}.jpg`;
+        img.alt = `Artwork ${currentArtIndex}`;
 
-        gallery.appendChild(fragment);
-        isFetching = false;
+        img.onerror = function() {
+            const parent = this.closest('.art-card');
+            if (parent) parent.remove();
+        };
+
+        card.appendChild(img);
+        fragment.appendChild(card);
+        currentArtIndex++;
     }
 
-    // Initial load
-    loadArtBatch(15);
+    gallery.appendChild(fragment);
+    isFetching = false;
+}
 
-    // Infinite scroll listener
-    window.addEventListener("scroll", () => {
-        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 1000) {
-            loadArtBatch(9);
-        }
-    });
+// Initial load
+loadArtBatch(15);
+
+// Infinite scroll listener
+window.addEventListener("scroll", () => {
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 1000) {
+        loadArtBatch(9);
+    }
+});
 
     /* BACK TO TOP BUTTON */
     const topBtn = document.getElementById("backToTop");
