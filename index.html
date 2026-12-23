@@ -69,7 +69,7 @@
         .star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--duration) infinite ease-in-out; opacity: var(--opacity); }
         @keyframes twinkle { 0%, 100% { opacity: calc(var(--opacity)*0.3); } 50% { opacity: var(--opacity); } }
 
-        /* HEADER */
+        
         header {
             position: fixed; top: 0; width: 100%; padding: 20px 0; text-align: center;
             background: rgba(10, 14, 23, 0.85); backdrop-filter: blur(8px);
@@ -77,18 +77,18 @@
         }
         .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--starlight); letter-spacing: 1px; }
 
-        /* HERO SECTION */
+        
         .hero { min-height: 75vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 20px 40px; }
         .hero h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 20px; color: var(--starlight); }
         .hero p { max-width: 650px; opacity: 0.85; line-height: 1.7; margin: 0 auto 15px; font-weight: 300; }
 
-/* PINTEREST MASONRY (Row-wise sequential fill) */
+
 .gallery {
   padding: 40px 20px;
 } 
 
 .gallery-container {
-  column-count: 4;          /* 4 columns across your laptop screen */
+  column-count: 4;          /* 4 columns*/
   column-gap: 20px;         /* Space between columns */
   max-width: 1400px;
   margin: 0 auto;
@@ -96,14 +96,14 @@
 }
 
 .art-card {
-  break-inside: avoid;      /* Prevents images from splitting awkwardly across columns */
+  break-inside: avoid;      /* Prevent images from splitting awkwardly across columns */
   margin-bottom: 20px;      /* Vertical spacing between rows */
   background: rgba(10, 14, 23, 0.55);
   padding: 12px;
   border-radius: 8px;
   border: 1px solid rgba(165, 180, 252, 0.15);
-  display: inline-block;    /* Required for multi-column masonry flow */
-  width: 100%;              /* Forces cards to fill their column width */
+  display: inline-block;    /* multi-column masonry flow */
+  width: 100%;              /* Force cards to fill their column width */
   box-sizing: border-box;
   opacity: 0;
   transform: translateY(20px);
@@ -111,7 +111,6 @@
   will-change: opacity, transform;
 }
 
-/* Ensure images scale nicely inside the cards */
 .art-card img {
   width: 100%;
   height: auto;
@@ -140,7 +139,7 @@
             border-radius: 4px; 
         }
 
-        /* LIGHTBOX */
+    
         .lightbox { 
             position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); 
             display: none; align-items: center; justify-content: center; 
